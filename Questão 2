@@ -1,0 +1,61 @@
+using System;
+
+class Carro {
+    private string modelo;
+    private int velocidadeAtual;
+    
+    public string Modelo {
+        get { return modelo; }
+    }
+    
+    public int VelocidadeAtual {
+        get { return velocidadeAtual; }
+        
+        set {
+            if (value < 0) {
+                Console.WriteLine("Velocidade invalida");
+            }
+            
+            velocidadeAtual = value;
+        }
+    }
+    
+    public Carro(string modelo) {
+        this.modelo = modelo;
+        
+        Console.WriteLine($"Modelo: {modelo}");
+    }
+    
+    
+    public void Acelerar(int valor) {
+        
+        if (valor > 0) {
+            VelocidadeAtual += valor;
+        } else {
+            Console.WriteLine("Velocidade invalida");
+        }
+    }
+    
+    public void Frear(int valor) {
+        
+        if (valor > 0 && valor <= VelocidadeAtual) {
+            VelocidadeAtual -= valor;
+        } else if (valor > 0 && valor > VelocidadeAtual) {
+            VelocidadeAtual = 0;
+        } else {
+            Console.WriteLine("Velocidade invalida");
+        }
+    }
+    
+}
+
+class Program {
+    static void Main() {
+        Carro c = new Carro("Ferrari"); 
+        c.Acelerar(50); 
+        Console.WriteLine(c.VelocidadeAtual); // Deve exibir 50 
+        c.Frear(30); 
+        Console.WriteLine(c.VelocidadeAtual); // Deve exibir 20 
+        c.Frear(50); // Não pode ficar negativo, deve exibir 0 
+    }
+}
